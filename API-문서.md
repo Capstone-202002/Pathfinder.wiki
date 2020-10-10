@@ -1,8 +1,12 @@
-## io.js
+# io.js
 
-```javascript
-function getFileList(baseurl)
-```
+* [getFileList()](#function-getFileList(baseurl))
+* [changeFileName()](#function-changeFileName)
+
+***
+
+### function getFileList(baseurl)
+
 해당 디렉토리 내에 있는 폴더/파일들의 정보를 불러온다.
 
 #### parameter
@@ -34,4 +38,48 @@ function getFileList(baseurl)
     numOfFiles: 0,
     extension: '' },
  ...
+```  
+
+***
+
+### changeFileName(dir, oldname, newname, callback)(#changeFileName)
+
+해당 파일/디렉토리의 이름을 바꾼다. 이동과 같은 개념이라 함수 조금 개조하면 이동도 가능하니까 필요하면 요청하면 됨.
+
+#### parameter
+* dir: 해당 파일이 있는 디렉토리의 절대 경로
+* oldname: 원본 파일 or 디렉토리의 이름
+* newname: 새로운 파일 or 디렉토리의 이름
+* callback: 실행 이후 수행할 콜백
+
+#### callback
+
+err 객체를 하나 반환한다. 이 객체는 성공적으로 함수가 수행했을 시, null을 반환하고 에러가 났을 시 에러 내용이 담긴 객체를 반환한다.
+
+#### example
+
+```javascript
+changeFileName("C:\\Users\\Jun\\Desktop\\Temp", "Release", "Release2", (err) => {
+    if (err) {
+        console.log(err)
+        console.log("파일 이름을 바꾸는 중 에러가 발생했습니다. io.js를 확인하세요.")
+    }
+    else {
+        console.log("성공")
+        console.log(err)
+    }
+})
 ```
+
+에러가 났을시 객체는 이러한 형태이다.
+```
+{ [Error: ENOENT: no such file or directory, rename 'C:\Users\Jun\Desktop\Temp\Release' -> 'C:\Users\Jun\Desktop\Temp\Release2']
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'rename',
+  path: 'C:\\Users\\Jun\\Desktop\\Temp\\Release',
+  dest: 'C:\\Users\\Jun\\Desktop\\Temp\\Release2' }
+```
+
+***
+
