@@ -1,11 +1,11 @@
 # io.js
 
-* [getFileList()](#function-getfilelist(baseurl))
+* [getFileList()](#getFileListbaseurl)
 * [changeFileName()](#changefilename(dir-oldname-newname-callback))
 
 ***
 
-### function getFileList(baseurl)
+### getFileList(baseurl)
 
 해당 디렉토리 내에 있는 폴더/파일들의 정보를 불러온다.
 
