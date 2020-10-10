@@ -1,7 +1,7 @@
 # io.js
 
-* [getFileList()](#function-getFileList(baseurl))
-* [changeFileName()](#function-changeFileName)
+* [getFileList()](#function-getfilelist(baseurl))
+* [changeFileName()](#changefilename(dir-oldname-newname-callback))
 
 ***
 
@@ -42,7 +42,7 @@
 
 ***
 
-### changeFileName(dir, oldname, newname, callback)(#changeFileName)
+### changeFileName(dir, oldname, newname, callback)
 
 해당 파일/디렉토리의 이름을 바꾼다. 이동과 같은 개념이라 함수 조금 개조하면 이동도 가능하니까 필요하면 요청하면 됨.
 
