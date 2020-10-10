@@ -1,7 +1,7 @@
 # io.js
 
 * [getFileList()](#getFileListbaseurl)
-* [changeFileName()](#changefilename(dir-oldname-newname-callback))
+* [changeFileName()](#changefilenamedir-oldname-newname-callback)
 
 ***
 
