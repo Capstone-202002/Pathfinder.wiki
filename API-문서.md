@@ -2,6 +2,7 @@
 
 * [getFileList()](#getFileListbaseurl)
 * [changeFileName()](#changefilenamedir-oldname-newname-callback)
+* [changeFileDirectory()](#changefiledirectoryolddir-newdir-filename-callback))
 
 ***
 
