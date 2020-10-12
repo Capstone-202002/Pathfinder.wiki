@@ -83,3 +83,34 @@ changeFileName("C:\\Users\\Jun\\Desktop\\Temp", "Release", "Release2", (err) => 
 
 ***
 
+### changeFileDirectory(olddir, newdir, filename, callback)
+
+해당 파일/디렉토리의 위치를 이동한다.
+
+#### parameter
+* olddir: 기존에 해당 파일/폴더가 있는 디렉토리의 절대 경로(파일명/폴더명은 제외)
+* newdir: 새롭게 이동할 디렉토리의 이름
+* filename: 파일 이름. 파일 이름은 따로 변경되지 않음.
+* callback: 실행 이후 수행할 콜백
+
+#### callback
+
+err 객체를 하나 반환한다. 이 객체는 성공적으로 함수가 수행했을 시, null을 반환하고 에러가 났을 시 에러 내용이 담긴 객체를 반환한다.
+
+#### example
+
+```javascript
+changeFileDirectory("C:\\Users\\Jun\\Desktop\\Temp", "C:\\Users\\Jun\\Desktop\\Temp\\Release2", "SampleFolder", (err) => {
+    // Temp 폴더 밑에 있는 SampleFolder 라는 이름의 폴더를 이동시킨다.
+    if (err) {
+        console.log(err)
+        console.log("파일 이름을 바꾸는 중 에러가 발생했습니다. io.js를 확인하세요.")
+    }
+    else {
+        console.log("성공")
+        console.log(err)
+    }
+})
+```
+
+에러 객체의 형태는 위의 changeFileName과 같다.
