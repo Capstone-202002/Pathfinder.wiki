@@ -137,9 +137,10 @@ result라는 딕셔너리를 반환하며, 구성 요소는 다음과 같다.
 #### example
 
 ```javascript
-openDirectorySelectDialog( (canceled, filePaths) => {
-    if (!canceled){
-        console.log(filePaths[0])
+openDirectorySelectDialog( (result) => {
+    // result는 원하는 걸로 바꿔도 됨...
+    if (!result.canceled){
+        console.log(result.filePaths[0])
     }
 })
 ```
