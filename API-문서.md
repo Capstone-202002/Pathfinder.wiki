@@ -3,6 +3,7 @@
 * [getFileList()](#getFileListbaseurl)
 * [changeFileName()](#changefilenamedir-oldname-newname-callback)
 * [changeFileDirectory()](#changefiledirectoryolddir-newdir-filename-callback)
+* [openDirectorySelectDialog()]
 
 ***
 
@@ -115,3 +116,33 @@ changeFileDirectory("C:\\Users\\Jun\\Desktop\\Temp", "C:\\Users\\Jun\\Desktop\\T
 ```
 
 에러 객체의 형태는 위의 changeFileName과 같다.
+
+
+***
+
+
+### openDirectorySelectDialog(callback)
+
+디렉토리를 선택하는 선택 창을 연다. 필요하면 기본으로 여는 창을 지정할 수 있다.
+
+#### parameter
+* callback: 실행 이후 수행할 콜백
+
+#### return
+result라는 딕셔너리를 반환하며, 구성 요소는 다음과 같다.
+
+* canceled: *bool* 폴더 선택이 중간에 취소되었는가. 취소되었다면 True임.
+* filePaths: 선택된 디렉토리를 리스트 형태로 반환. 리스트로 주는 이유는 설정에 따라 여러 개의 디렉토리를 선택할수도 있기 때문에... 기본적으론 filePaths[0]으로 불러오면 될 듯.
+
+#### example
+
+```javascript
+openDirectorySelectDialog( (canceled, filePaths) => {
+    if (!canceled){
+        console.log(filePaths[0])
+    }
+})
+```
+
+***
+
